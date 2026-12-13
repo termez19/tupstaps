@@ -30,14 +30,16 @@ what you hear; the grid under it shows every hit on its step.
 <table>
   <tr>
     <td width="50%"><img src="docs/screenshots/curves.png" alt="drawing the offbeat curve on the stage"></td>
-    <td width="50%"><img src="docs/screenshots/groove.png" alt="the groove panel with the trap style"></td>
+    <td width="50%"><img src="docs/screenshots/groove.png" alt="the groove panel with the list of trap styles open"></td>
   </tr>
   <tr>
     <td><b>Draw the groove.</b> Three curves run over the loop: <i>density</i> (how many hits), <i>offbeat</i> (how far
     off the grid) and <i>repeat</i> (how much each bar echoes the last). Drag on the stage to draw one, snap the dots to
     bars, beats or 16ths. Click a step in the grid to force it on or off.</td>
-    <td><b>Styles by genre.</b> Trap, boom bap, hip hop, edm, reggaeton, each with its kick and snare skeleton, hat
-    figures and rolls into the snare. Or <i>the source itself</i>: the rhythm of your own recording.</td>
+    <td><b>Styles by genre.</b> 31 styles in trap (phonk, rage, plugg, drill, detroit...), boom bap (golden era,
+    lo-fi, jazzy...), hip hop (g-funk, crunk, bounce, old school...), edm and reggaeton (dembow dominicano, lento,
+    dancehall...), each with its kick and snare skeleton, hat figures and rolls into the snare. Or <i>the source
+    itself</i>: the rhythm of your own recording.</td>
   </tr>
   <tr>
     <td><img src="docs/screenshots/kit.png" alt="the kit panel"></td>

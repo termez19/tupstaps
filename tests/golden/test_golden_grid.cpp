@@ -117,7 +117,7 @@ TEST_CASE ("golden grid: evalCurve on every curve of the styles, the source and 
     const auto xs = numList (in.arr ("xs"));
     REQUIRE (xs.size() == 261);
     const auto& curves = in.arr ("curves");
-    REQUIRE (curves.size() == 63);
+    REQUIRE (curves.size() == 105);
     const tt::Rhythm rhythm = loadRhythm (cases);
 
     Diffs d;
@@ -226,7 +226,7 @@ TEST_CASE ("golden grid: weight over every style table", "[golden][grid]")
     const auto y = g::loadF64 (caseFile (c, "result"));
     const auto& styles = c.obj ("params").arr ("styles");
     const auto os = numList (c.obj ("params").arr ("os"));
-    REQUIRE (styles.size() == 17);
+    REQUIRE (styles.size() == 31);
     REQUIRE (y.size() == styles.size() * 5 * 16 * os.size());
 
     Diffs d;
@@ -267,7 +267,7 @@ TEST_CASE ("golden grid: styleInfo, styleTables and styleCurves, with and withou
     const Value& c = gridCase (cases, "grid-styleinfo");
     const Value r = g::loadJson (caseFile (c, "result"));
     const tt::Rhythm rhythm = loadRhythm (cases);
-    REQUIRE (r.size() == 38);
+    REQUIRE (r.size() == 66);
 
     Diffs d;
     for (const auto& rec : r.items())

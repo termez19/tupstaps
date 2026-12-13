@@ -2,6 +2,7 @@
 
 #include <cmath>
 
+#include "core/styles.h"
 #include "core/tables.h"
 #include "plugin/ui/LaneGlyphs.h"
 
@@ -36,6 +37,13 @@ SliderRow::Spec spec (const juce::String& label, double mn, double mx, double de
 // copy could run before accent::main was set and stay transparent, so the lit genre and style chips were invisible.
 juce::Colour grooveColour() { return accent::main; }
 constexpr int kLanesN = 5;
+
+// "130-150", or one number when the range is a point (the source itself). The page's bpmOf.
+juce::String bpmText (const std::array<double, 2>& bpm)
+{
+    const auto one = [] (double v) { return std::floor (v) == v ? juce::String (static_cast<int> (v)) : juce::String (v); };
+    return bpm[0] == bpm[1] ? one (bpm[0]) : one (bpm[0]) + "-" + one (bpm[1]);
+}
 } // namespace
 
 // ---- the row of the shapes ---------------------------------------------------------------------------------------
@@ -187,6 +195,7 @@ juce::String PanelGroove::hatAfter (const juce::String& hat, int d)
 
 PanelGroove::PanelGroove (UiContext& c)
     : UiPart (c),
+      style_ ("style", grooveColour()),
       freeSteps_ ("free steps"),
       rolls_ (spec ("rolls", 0.0, 1.0, 0.5, laneColour (2)))   // def 0.5 (:1233), the hue of percs
 {
@@ -196,6 +205,17 @@ PanelGroove::PanelGroove (UiContext& c)
     genre_ = std::make_unique<ChipRow> ("genre", std::move (genres), grooveColour());
     genre_->onClick = [this] (const juce::String& id) { ctx.post (cmd::SetGenre { id.toStdString() }); };
     addAndMakeVisible (*genre_);
+
+    style_.onClick = [this] { setStylesOpen (! stylesOpen()); };
+    addAndMakeVisible (style_);
+
+    styleList_.onTake = [this] (const juce::String& id)
+    {
+        setStylesOpen (false);
+        if (id != utf8 (ctx.snap().S.style))   // the page does nothing for the style that is already on
+            ctx.post (cmd::SetStyle { id.toStdString() });
+    };
+    addChildComponent (styleList_);   // hidden; over the rows below once opened
 
     freeSteps_.onClick = [this]
     {
@@ -237,19 +257,17 @@ PanelGroove::PanelGroove (UiContext& c)
     onSnapshotChanged();
 }
 
-void PanelGroove::buildStyleChips (const juce::String& genre, bool hasRhythm)
+void PanelGroove::buildStyleList (const juce::String& genre, bool hasRhythm)
 {
-    std::vector<ChipRow::Chip> chips;
+    const Rhythm* rhythm = ctx.snap().rhythm.has_value() ? &*ctx.snap().rhythm : nullptr;
+    std::vector<StyleList::Item> items;
     for (const auto& st : tt::styles())
         if (utf8 (st.genre) == genre)
-            chips.push_back ({ utf8 (st.name), utf8 (st.name) });
+            items.push_back ({ utf8 (st.name), bpmText (st.bpm), false });
     if (genre == "free")
-        chips.push_back ({ utf8 (tt::kSource), utf8 (tt::kSource) });
-    style_ = std::make_unique<ChipRow> ("style", std::move (chips), grooveColour());
-    style_->onClick = [this] (const juce::String& id) { ctx.post (cmd::SetStyle { id.toStdString() }); };
-    // the source itself needs the rhythm of the source (srcRhythm, :1226); the page also says why in the title of the button
-    style_->setDisabled (utf8 (tt::kSource), ! hasRhythm);
-    addAndMakeVisible (*style_);
+        items.push_back ({ utf8 (tt::kSource), bpmText (tt::styleInfo (tt::kSource, rhythm).bpm), ! hasRhythm });
+    style_.setCount (static_cast<int> (items.size()));
+    styleList_.setItems (std::move (items));   // the source itself needs the rhythm of the source (srcRhythm, :1226)
     styleGenre_ = genre;
     styleRhythm_ = hasRhythm;
     layoutAll();
@@ -277,8 +295,9 @@ void PanelGroove::layoutAll()
     int y = 0;
     genre_->setBounds (0, y, w, ChipRow::kHeight);
     y += ChipRow::kHeight;
-    if (style_ != nullptr)
-        style_->setBounds (0, y, w, ChipRow::kHeight);
+    style_.setBounds (0, y, w, ChipRow::kHeight);
+    // the list: left at 8ch, top 2 px above the bottom of the row (#spop, left 8ch, top 22px); the outline is 1 px outside the box
+    styleList_.setTopLeftPosition (static_cast<int> (monoWidth (static_cast<int> (ChipRow::kLabelCh), ChipRow::kFontPx)), y + ChipRow::kHeight - 2 - 1);
     y += ChipRow::kHeight;
     const int linkW = freeSteps_.preferredWidth();
     if (hats_ != nullptr)
@@ -305,9 +324,10 @@ void PanelGroove::onSnapshotChanged()
     const juce::String genre = genreOf (s);
     const bool hasRhythm = s.rhythm.has_value();
     genre_->setOnly (genre);
-    if (style_ == nullptr || genre != styleGenre_ || hasRhythm != styleRhythm_)
-        buildStyleChips (genre, hasRhythm);
-    style_->setOnly (utf8 (s.S.style));
+    if (genre != styleGenre_ || hasRhythm != styleRhythm_ || styleList_.count() == 0)
+        buildStyleList (genre, hasRhythm);
+    style_.setCurrent (utf8 (s.S.style));
+    styleList_.setCurrent (utf8 (s.S.style));
 
     const juce::String hat = utf8 (s.S.hat);
     if (hats_ == nullptr || hat != hatShown_)
@@ -322,8 +342,48 @@ void PanelGroove::onSnapshotChanged()
     repaint();
 }
 
-bool PanelGroove::handleKey (const juce::KeyPress&)
+PanelGroove::~PanelGroove()
 {
+    juce::Desktop::getInstance().removeGlobalMouseListener (&outside_);
+}
+
+void PanelGroove::setStylesOpen (bool open)
+{
+    if (open == stylesOpen())
+        return;
+    styleList_.setVisible (open);
+    if (open)
+    {
+        styleList_.toFront (false);
+        juce::Desktop::getInstance().addGlobalMouseListener (&outside_);
+    }
+    else
+        juce::Desktop::getInstance().removeGlobalMouseListener (&outside_);
+}
+
+void PanelGroove::pressOutside (juce::Component* where)
+{
+    if (! stylesOpen() || where == nullptr)
+        return;
+    if (where == &style_ || where == &styleList_)
+        return;   // the row toggles by itself, the list takes the click itself
+    setStylesOpen (false);
+}
+
+void PanelGroove::visibilityChanged()
+{
+    if (! isVisible())
+        setStylesOpen (false);
+}
+
+bool PanelGroove::handleKey (const juce::KeyPress& key)
+{
+    if (key == juce::KeyPress::escapeKey)
+    {
+        const bool was = stylesOpen();
+        setStylesOpen (false);
+        return was;   // the rest of Esc (help, export, a stroke) is for the others
+    }
     return false;
 }
 

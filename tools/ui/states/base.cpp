@@ -3,6 +3,8 @@
 // done before post() returns); the time is moved with env.editor.animator().tickForTest (ms).
 #include "tools/ui/UiStates.h"
 
+#include "plugin/ui/PanelGroove.h"
+#include "plugin/ui/PanelHost.h"
 #include "plugin/ui/UiContext.h"
 
 namespace
@@ -45,6 +47,14 @@ void openPanel (tt::ui_tool::StateEnv& env, PanelId id)
 void setupPanelSource (tt::ui_tool::StateEnv& env) { openPanel (env, PanelId::source); }
 void setupPanelKit (tt::ui_tool::StateEnv& env) { openPanel (env, PanelId::kit); }
 void setupPanelGroove (tt::ui_tool::StateEnv& env) { openPanel (env, PanelId::groove); }
+// The groove panel with the genre trap and the list of its seven styles open under the style row.
+void setupPanelGrooveStylesOpen (tt::ui_tool::StateEnv& env)
+{
+    env.editor.context().post (tt::plugin::cmd::SetGenre { "trap" });
+    openPanel (env, PanelId::groove);
+    static_cast<PanelGroove&> (env.editor.panelHost().panel (PanelId::groove)).setStylesOpen (true);
+    env.editor.animator().tickForTest (16.0);
+}
 void setupPanelFeel (tt::ui_tool::StateEnv& env) { openPanel (env, PanelId::feel); }
 void setupPanelSound (tt::ui_tool::StateEnv& env) { openPanel (env, PanelId::sound); }
 void setupPanelDirt (tt::ui_tool::StateEnv& env) { openPanel (env, PanelId::dirt); }
@@ -57,6 +67,7 @@ const tt::ui_tool::Registrar kStates[] = {
     { "panel-source", setupPanelSource },
     { "panel-kit", setupPanelKit },
     { "panel-groove", setupPanelGroove },
+    { "panel-groove-styles-open", setupPanelGrooveStylesOpen },
     { "panel-feel", setupPanelFeel },
     { "panel-sound", setupPanelSound },
     { "panel-dirt", setupPanelDirt },

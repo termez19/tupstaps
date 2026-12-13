@@ -2,10 +2,13 @@
  "kind": "pattern",
  "v8": "14.6.202.34-node.58",
  "files": {
-  "pattern.b01.json": "c7e52c270dbf58a3c8680d79a928bd1d0861e8f958967a8d3c207f67e691dafa",
-  "pattern.b02.json": "99c7e344765d3e02a479a13959802fc373a899ddc1917e405be1bee0a65cfd86",
-  "pattern.b03.json": "9ded60bc1ac04174cd0f8909e8bf5b70aaaa138fdd4cb80246adc11d4ed171a1",
-  "pattern.b04.json": "e90d608d58a07a28c08f185ac2fa6c016a53f9fa20b7fff7b646aa53f398d85b",
+  "pattern.b01.json": "0e7d5842b5b37109c80c9ea0876ea8278997b92e19a5ebde964464de4f4895d5",
+  "pattern.b02.json": "7e436535c58578d4f1aaf0836beb957e4220931a4021194e7b2e6803755ffb70",
+  "pattern.b03.json": "7b4ed0beed4f805478b863eb3ddc72753b07484f75f3fa370201100c38a2c012",
+  "pattern.b04.json": "e34aab1ef77c36bad0df14bad3a0a53f50b1ff96b7a31cc147de507214279d34",
+  "pattern.b05.json": "6e62a81405fdf3b432b85f5cb274efa8ec278dbf40ed3bdcd4e37eef23e1bc25",
+  "pattern.b06.json": "975341b09acd4bfdfffb7390f5d7dfd571b49472e6f69d74428e9dbd87beb24c",
+  "pattern.b07.json": "47d6519cdce1c46a1cfcfd83b231670a8028394f0e861ffbc58847c360f3b118",
   "pattern.rhythm.json": "5b532a98a3da1ba6f4abf205badd3160a1a61fade41405587549ca6a265faaf2",
   "pattern.slices.json": "1133b675925adb1201296803bf3c43ba1949e677b27e4e043e6afd92d61ed488"
  }

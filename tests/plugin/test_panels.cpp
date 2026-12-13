@@ -118,27 +118,28 @@ bool samePattern (const tt::Pattern& a, const tt::Pattern& b)
 
 // ---- groove ----------------------------------------------------------------------------------------------------------
 
-TEST_CASE_METHOD (PluginTestFixture, "groove panel: a style chip changes the style and the curves, the genre chip the genre", "[plugin][panels]")
+TEST_CASE_METHOD (PluginTestFixture, "groove panel: a style in the list changes the style and the curves, the genre chip the genre", "[plugin][panels]")
 {
     Rig r;
     PanelGroove& p = r.groove();
     r.ctx().post (cmd::SetStyle { "boom bap" });   // the demo comes with a style of its own
     REQUIRE (r.snap().S.style == "boom bap");
     REQUIRE (p.genre().isOn ("boom bap"));
-    REQUIRE (p.style().isOn ("boom bap"));
-    REQUIRE (p.style().isOn ("dusty") == false);
+    REQUIRE (p.style().current() == "boom bap");
+    REQUIRE (p.styleList().current() == "boom bap");
 
     p.genre().onClick ("trap");
     REQUIRE (r.snap().S.style == "trap");   // the first style of the genre
     REQUIRE (p.genre().isOn ("trap"));
-    REQUIRE (p.style().isOn ("trap"));
-    REQUIRE (p.style().count() == 3);       // trap, trap bounce, drill
+    REQUIRE (p.style().current() == "trap");
+    REQUIRE (p.style().count() == 7);       // trap, trap bounce, drill, phonk, rage, plugg, detroit
+    REQUIRE (p.styleList().count() == 7);
 
     const auto before = r.snap().S.curves.density;
-    p.style().onClick ("drill");
+    REQUIRE (p.styleList().take ("drill"));
     const auto& S = r.snap().S;
     REQUIRE (S.style == "drill");
-    REQUIRE (p.style().isOn ("drill"));
+    REQUIRE (p.style().current() == "drill");
     REQUIRE_FALSE (sameCurve (S.curves.density, before));
     REQUIRE (sameCurve (S.curves.density, tt::styleCurves ("drill", nullptr).density));
     REQUIRE (sameCurve (S.curves.offbeat, tt::styleCurves ("drill", nullptr).offbeat));
@@ -155,10 +156,9 @@ static void collectChipRows (juce::Component& c, std::vector<ChipRow*>& out)
 
 // How many pixels of a row are clearly its lit colour (bright, saturated, of that hue). Only the lit chip and its glow are
 // in that colour: the other chips and the label are grey.
-static int litPixels (ChipRow& row, float scale)
+static int litPixels (juce::Component& row, juce::Colour c, float scale)
 {
     const auto img = row.createComponentSnapshot (row.getLocalBounds(), true, scale);
-    const auto c = row.colour();
     int n = 0;
     for (int y = 0; y < img.getHeight(); ++y)
         for (int x = 0; x < img.getWidth(); ++x)
@@ -191,6 +191,7 @@ TEST_CASE_METHOD (PluginTestFixture, "groove panel: the lit genre and style chip
     r.editor->setSize (1280, 800);
     REQUIRE (p.genre().colour() == accent::main);
     REQUIRE (p.style().colour() == accent::main);
+    REQUIRE (p.style().colour().getAlpha() == 255);
     for (const auto& g : tt::genres())
     {
         const juce::String genre = juce::String::fromUTF8 (std::string (g).c_str());
@@ -198,12 +199,12 @@ TEST_CASE_METHOD (PluginTestFixture, "groove panel: the lit genre and style chip
         const juce::String style = juce::String::fromUTF8 (r.snap().S.style.c_str());
         INFO ("genre " << genre << ", style " << style);
         REQUIRE (p.genre().isOn (genre));
-        REQUIRE (p.style().isOn (style));
+        REQUIRE (p.style().current() == style);
         for (const float scale : { 1.0f, 2.0f })   // 2 = a Retina screen, where the glows are baked again
         {
             INFO ("scale " << scale);
-            CHECK (litPixels (p.genre(), scale) > 10);
-            CHECK (litPixels (p.style(), scale) > 10);
+            CHECK (litPixels (p.genre(), p.genre().colour(), scale) > 10);
+            CHECK (litPixels (p.style(), p.style().colour(), scale) > 10);
         }
     }
 }
@@ -214,8 +215,140 @@ TEST_CASE_METHOD (PluginTestFixture, "groove panel: the source itself is off wit
     PanelGroove& p = r.groove();
     p.genre().onClick ("free");
     REQUIRE (p.style().count() == 2);   // loose and the source itself
-    REQUIRE (p.style().isDisabled (juce::String::fromUTF8 (std::string (tt::kSource).c_str())) == (! r.snap().rhythm.has_value()));
-    REQUIRE_FALSE (p.style().isDisabled ("loose"));
+    const auto source = juce::String::fromUTF8 (std::string (tt::kSource).c_str());
+    REQUIRE (p.styleList().isDisabled (source) == (! r.snap().rhythm.has_value()));
+    REQUIRE_FALSE (p.styleList().isDisabled ("loose"));
+}
+
+// The tempo text the page shows for a style: "130-150", one number when the range is a point.
+static juce::String expectedBpm (const tt::StyleDef& st)
+{
+    const auto one = [] (double v) { return juce::String (static_cast<int> (v)); };
+    return st.bpm[0] == st.bpm[1] ? one (st.bpm[0]) : one (st.bpm[0]) + "-" + one (st.bpm[1]);
+}
+
+TEST_CASE_METHOD (PluginTestFixture, "groove panel: the style row opens the list, Esc, a press elsewhere and a pick close it", "[plugin][panels]")
+{
+    Rig r;
+    PanelGroove& p = r.groove();
+    r.editor->setSize (1280, 800);
+    p.genre().onClick ("trap");
+    REQUIRE_FALSE (p.stylesOpen());
+    REQUIRE_FALSE (p.styleList().isVisible());
+
+    // the row says "7 styles" and "1 style" for one
+    REQUIRE (StylePicker::countText (7) == "7 styles");
+    REQUIRE (StylePicker::countText (1) == "1 style");
+
+    // a click on the name opens the list; a click outside the name (the label) does nothing
+    Pointer row (p.style());
+    row.click ({ 5.0f, 12.0f });
+    REQUIRE_FALSE (p.stylesOpen());
+    const auto hit = p.style().hitRect();
+    row.click (hit.getCentre());
+    REQUIRE (p.stylesOpen());
+    REQUIRE (p.styleList().isVisible());
+    // under the row, inside the panel, over the rows below
+    const auto bounds = p.styleList().getBounds();
+    REQUIRE (p.getLocalBounds().contains (bounds));
+    REQUIRE (bounds.getY() < p.style().getBottom());
+    REQUIRE (p.getChildren().getLast() == &p.styleList());
+
+    // a second click on the row closes it
+    row.click (hit.getCentre());
+    REQUIRE_FALSE (p.stylesOpen());
+
+    // Esc closes it and is taken; with nothing open it is not taken
+    row.click (hit.getCentre());
+    REQUIRE (p.stylesOpen());
+    REQUIRE (p.handleKey (juce::KeyPress (juce::KeyPress::escapeKey)));
+    REQUIRE_FALSE (p.stylesOpen());
+    REQUIRE_FALSE (p.handleKey (juce::KeyPress (juce::KeyPress::escapeKey)));
+
+    // a press anywhere else closes it, a press on the list or on the row does not
+    p.setStylesOpen (true);
+    p.pressOutside (&p.styleList());
+    p.pressOutside (&p.style());
+    REQUIRE (p.stylesOpen());
+    p.pressOutside (&p.genre());
+    REQUIRE_FALSE (p.stylesOpen());
+
+    // a click on an item takes the style and closes
+    p.setStylesOpen (true);
+    Pointer list (p.styleList());
+    list.click (p.styleList().itemRect (2).getCentre().toFloat());   // trap, trap bounce, drill
+    REQUIRE (r.snap().S.style == "drill");
+    REQUIRE_FALSE (p.stylesOpen());
+    REQUIRE (p.style().current() == "drill");
+
+    // the same style again closes without a command; a click on the hint line takes nothing
+    p.setStylesOpen (true);
+    p.styleList().take ("drill");
+    REQUIRE (r.snap().S.style == "drill");
+    REQUIRE_FALSE (p.stylesOpen());
+    p.setStylesOpen (true);
+    Pointer list2 (p.styleList());
+    list2.click ({ 100.0f, static_cast<float> (p.styleList().getHeight() - 8) });
+    REQUIRE (p.stylesOpen());
+    p.setStylesOpen (false);
+
+    // the list is shut when the panel goes away
+    p.setStylesOpen (true);
+    p.setVisible (false);
+    REQUIRE_FALSE (p.stylesOpen());
+    p.setVisible (true);
+}
+
+TEST_CASE_METHOD (PluginTestFixture, "groove panel: the list has the tempo of every style of the genre", "[plugin][panels]")
+{
+    Rig r;
+    PanelGroove& p = r.groove();
+    p.genre().onClick ("trap");
+    int n = 0;
+    for (const auto& st : tt::styles())
+    {
+        if (st.genre != "trap")
+            continue;
+        ++n;
+        const auto name = juce::String::fromUTF8 (st.name.c_str());
+        INFO ("style " << st.name);
+        REQUIRE (p.styleList().bpmText (name) == expectedBpm (st));
+    }
+    REQUIRE (n == 7);
+    REQUIRE (p.styleList().bpmText ("trap") == "130-150");   // the page's range for trap
+    // every genre fits in the panel under the row
+    for (const auto& g : tt::genres())
+    {
+        p.genre().onClick (juce::String::fromUTF8 (std::string (g).c_str()));
+        p.setStylesOpen (true);
+        INFO ("genre " << std::string (g));
+        CHECK (p.getLocalBounds().contains (p.styleList().getBounds()));
+        p.setStylesOpen (false);
+    }
+}
+
+TEST_CASE_METHOD (PluginTestFixture, "groove panel: the source itself in the list cannot be taken without a rhythm", "[plugin][panels]")
+{
+    Rig r;
+    PanelGroove& p = r.groove();
+    p.genre().onClick ("free");
+    const auto source = juce::String::fromUTF8 (std::string (tt::kSource).c_str());
+    const bool has = r.snap().rhythm.has_value();
+    const std::string before = r.snap().S.style;
+    p.setStylesOpen (true);
+    Pointer list (p.styleList());
+    list.click (p.styleList().itemRect (1).getCentre().toFloat());   // loose, the source itself
+    if (! has)
+    {
+        REQUIRE (p.styleList().isDisabled (source));
+        REQUIRE_FALSE (p.styleList().take (source));
+        REQUIRE (r.snap().S.style == before);
+        REQUIRE (p.stylesOpen());   // a click on a dim line leaves the list open
+    }
+    else
+    {
+        REQUIRE (r.snap().S.style == std::string (tt::kSource));
+    }
 }
 
 TEST_CASE_METHOD (PluginTestFixture, "groove panel: hats, free steps, rolls and busy", "[plugin][panels]")
