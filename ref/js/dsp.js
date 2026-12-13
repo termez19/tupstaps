@@ -360,7 +360,7 @@ const STYLES = {
     hats: ['32nd bursts', '16ths, roll into the snare', 'half-bar ramp up', 'double time', 'straight 16ths'], rolls: 0.6 },
   // drill: a two-bar phrase. The snare on beat 3 of the first bar and on beat 4 of the second (step 8, then step 28),
   // few kicks, on the points of the 3+3+2 the hats play or right after the snare; ghost snares only in the last bar
-  drill: { genre: 'trap', bpm: [138, 146], swing: 0, skel: [
+  drill: { genre: 'trap', bpm: [138, 150], swing: 0, skel: [
       ['x..x..x....x..x.' + 'x..x..x...x.....', DRILL_SN],
       ['x.............x.' + 'x..x..x.......x.', DRILL_SN],
       ['x.....x.....x...' + '..x.....x.....o.', DRILL_SN],
@@ -368,48 +368,59 @@ const STYLES = {
     base: B('.......1.....1..', '...1...........1', '................', '2.....2...2.....', '4...............'),
     curves: { density: [[0, .5], [.9, .58], [1, .78]], offbeat: [[0, .1], [.5, .2], [1, .1]], repeat: [[0, .55], [1, .5]] },
     hats: DRILL_HATS, rolls: 0.4 },
-  // phonk: Memphis tapes and drift, half-time with the clap on 3, a busy 808 and a cowbell riff on the tones (3+3+2)
-  phonk: { genre: 'trap', bpm: [130, 145], swing: 0.04, skel: [
+  // phonk (drift): fast, half-time with the clap on 3, a busy 808, 8th hats with rolls, a cowbell riff on the tones
+  phonk: { genre: 'trap', bpm: [130, 160], swing: 0.04, skel: [
       ['x..x......x.....' + 'x..x..x...x..x..', THREE],
       ['x.....x...x.....' + 'x.....x.x..x....', THREE],
       ['x..x..x...x..x..', THREE + '........x.....o.']],
     base: B('......1......1..', '...........1..1.', '................', '6..5..5.4..5..4.', '5.......2.......'),
     curves: { density: [[0, .5], [.85, .56], [.9, .82], [1, .82]], offbeat: [[0, .06], [1, .12]], repeat: [[0, .72], [1, .62]] },
-    hats: ['memphis 8ths', 'straight 8ths', '16ths, roll into the snare', 'triplet flick'], rolls: 0.35 },
-  // rage: fast, loud and repetitive, a distorted 808 bouncing around the clap on 3, straight hats, few rolls
-  rage: { genre: 'trap', bpm: [150, 165], swing: 0, skel: [
+    hats: ['straight 8ths', '16ths, roll into the snare', 'triplet flick', 'memphis 8ths'], rolls: 0.35 },
+  // memphis: the Memphis tape sound behind phonk, slow and swung, the kick on 1 and a push or two, the snare on 2 and 4,
+  // 8th hats with an open one on an offbeat, the cowbell riff on the tones
+  memphis: { genre: 'trap', bpm: [80, 100], swing: 0.2, skel: [
+      ['x..x......x.....', BACK],
+      ['x......x..x.....' + 'x..x......x..x..', BACK],
+      ['x.....x...x..x..', BACK + '....x.......x..o']],
+    base: B('......1......1..', '.......1.......1', '................', '6..5..5.4..5..4.', '6.......3.......'),
+    curves: { density: [[0, .5], [.85, .55], [.9, .8], [1, .8]], offbeat: [[0, .08], [1, .14]], repeat: [[0, .75], [1, .65]] },
+    hats: ['memphis 8ths', 'straight 8ths', '8ths with a skip', 'offbeat open'], rolls: 0.2 },
+  // rage: fast, loud and repetitive, a distorted 808 bouncing around the clap on 3, sparse hats, rolls at the phrase end
+  rage: { genre: 'trap', bpm: [150, 170], swing: 0.03, skel: [
       ['x.....x.x.......' + 'x.....x.x..x..x.', THREE],
       ['x..x..x...x..x..', THREE],
-      ['x.x...x.x...x.x.' + 'x.x...x...x.....', THREE + '........x.....x.']],
+      ['x.x...x.x...x.x.' + 'x.x...x...x.....', THREE + '........x.....o.']],
     base: B('...1.......1....', '..............1.', '................', '4...3...4...3...', '6.......4.......'),
     curves: { density: [[0, .55], [.85, .6], [1, .85]], offbeat: [[0, .03], [1, .06]], repeat: [[0, .82], [1, .72]] },
-    hats: ['straight 16ths', 'straight 8ths', 'double time', '32nd bursts'], rolls: 0.3 },
-  // plugg: airy and sparse, a lazy kick, the clap on 3, 8th hats with an open one and a triplet flick now and then
-  plugg: { genre: 'trap', bpm: [140, 160], swing: 0.08, skel: [
+    hats: ['sparse, phrase rolls', 'straight 8ths', 'triplet flick', 'half-bar ramp up'], rolls: 0.35 },
+  // plugg: airy and sparse, a lazy kick that often drops out, the clap on 3, 8th hats in clusters, hardly any rolls
+  plugg: { genre: 'trap', bpm: [130, 150], swing: 0.08, skel: [
       ['x.......x.x.....', THREE],
       ['x......x..x.....' + 'x.......x.....x.', THREE],
-      ['x.....x.......x.', THREE + '........x.....o.']],
+      ['x.....x.......x.', THREE + '........x.....o.'],
+      ['x...............' + '..........x.....', THREE]],
     base: B('...........1....', '..............1.', '................', '4.....3...3.....', '5...............'),
     curves: { density: [[0, .42], [.85, .48], [1, .66]], offbeat: [[0, .08], [1, .14]], repeat: [[0, .75], [1, .68]] },
-    hats: ['straight 8ths', 'offbeat open', 'triplet flick', '8ths with a skip'], rolls: 0.25 },
-  // detroit: the snare back on 2 and 4, a jumpy kick that keeps landing off the beat, quick 16th hats
-  detroit: { genre: 'trap', bpm: [92, 104], swing: 0.1, skel: [
+    hats: ['straight 8ths', '8ths with a skip', 'offbeat open', 'gaps and fills'], rolls: 0.15 },
+  // detroit: the snare back on 2 and 4, short and dry, a jumpy layered kick off the 808, quick hats with rolls and
+  // triplet fills
+  detroit: { genre: 'trap', bpm: [90, 110], swing: 0.1, skel: [
       ['x..x..x...x..x..', BACK],
       ['x.xx..x..x..x...' + 'x..x.x....x..x.x', BACK],
       ['x..x...xx..x..x.', BACK + '....x..o....x...']],
     base: B('.....1.......1..', '.......1.......2', '.1.1.1.1.1.1.1.2', '3...3..3..3...2.', '4.......2.......'),
     curves: { density: [[0, .5], [.88, .55], [1, .78]], offbeat: [[0, .08], [1, .14]], repeat: [[0, .7], [1, .6]] },
-    hats: ['straight 16ths', '8ths with a skip', 'gaps and fills'], rolls: 0.25 },
+    hats: ['straight 16ths', '16ths, roll into the snare', 'triplet flick', '8ths with a skip', 'gaps and fills'], rolls: 0.35 },
 
   // --- boom bap: the snare on 2 and 4, the kick on 1 and around the "and" of 3, swung
-  'boom bap': { genre: 'boom bap', bpm: [84, 96], swing: 0.32, skel: [
+  'boom bap': { genre: 'boom bap', bpm: [84, 98], swing: 0.32, skel: [
       ['x.........x.....', BACK],
-      ['x......x..x.....', BACK],
-      ['x.....x...x.....' + 'x..x......x..x..', BACK],
+      ['x......o..x....o', BACK],
+      ['x.....x...x.....' + 'x.x.......x...o.', BACK],
       ['x.x.......x.....' + 'x.........xx....', BACK]],
     base: B('...1...2......2.', '.......1.1.....2', '.1.1.1.2.1.1.1.3', '3..3..3...2..3..', '5.......2.......'),
     curves: { density: [[0, .48], [.86, .52], [.9, .82], [1, .82]], offbeat: [[0, .08], [1, .14]], repeat: [[0, .72], [1, .62]] },
-    hats: ['straight 8ths', '8ths with a skip'], rolls: 0.15 },
+    hats: ['straight 8ths', '8ths with a skip', 'straight 16ths'], rolls: 0.15 },
   dusty: { genre: 'boom bap', bpm: [70, 86], swing: 0.42, skel: [
       ['x......o..x.....', BACK],
       ['x.........xo....' + 'x.....o...x.....', '....x..o....x...'],
@@ -417,16 +428,17 @@ const STYLES = {
     base: B('......1......1..', '.........1....1.', '...1...1...1...2', '3....3....3..2..', '6.......3.......'),
     curves: { density: [[0, .45], [1, .5]], offbeat: [[0, .15], [.5, .28], [1, .18]], repeat: [[0, .75], [1, .7]] },
     hats: ['8ths with a skip', 'straight 8ths'], rolls: 0.15 },
-  // golden era: the 90s New York sound, a hard kick that pushes the "and" of 2 and 3, a fat snare on 2 and 4
-  'golden era': { genre: 'boom bap', bpm: [88, 98], swing: 0.28, skel: [
-      ['x.....x...x.....' + 'x......x..x..x..', BACK],
+  // golden era: the 90s New York sound, a hard kick that pushes the "and" of 2 and 3, a fat snare on 2 and 4,
+  // less swing than boom bap (Premier)
+  'golden era': { genre: 'boom bap', bpm: [88, 102], swing: 0.24, skel: [
+      ['x.....x...x.....' + 'x......o..x..x..', BACK],
       ['x.x.......x..x..', BACK],
-      ['x......xx.......' + 'x.........x.x...', BACK + '....x......o.x..']],
+      ['x.....x...x.....' + 'x.x.......x.....', BACK + '....x......o.o..']],
     base: B('...1...1......1.', '.......1.1.....1', '.1.1.1.2.1.1.1.3', '3..3..2...3..2..', '5.......2.......'),
     curves: { density: [[0, .5], [.86, .54], [.9, .8], [1, .8]], offbeat: [[0, .08], [1, .14]], repeat: [[0, .75], [1, .65]] },
     hats: ['straight 8ths', '8ths with a skip', 'straight 16ths'], rolls: 0.1 },
-  // lo-fi: slow and heavily swung, a soft late kick, ghost snares around the backbeat, a lot of record noise
-  'lo-fi': { genre: 'boom bap', bpm: [70, 82], swing: 0.5, skel: [
+  // lo-fi: slow and swung, a soft late kick, ghost snares around the backbeat, a lot of record noise
+  'lo-fi': { genre: 'boom bap', bpm: [65, 85], swing: 0.4, skel: [
       ['x.......x.x.....', BACK],
       ['x......o..x.....' + 'x.........x..o..', BACK + '....x..o....x..o'],
       ['x.x.......x.....', '....x.......x.o.']],
@@ -434,87 +446,92 @@ const STYLES = {
     curves: { density: [[0, .4], [1, .46]], offbeat: [[0, .12], [.5, .24], [1, .16]], repeat: [[0, .8], [1, .74]] },
     hats: ['8ths with a skip', 'straight 8ths'], rolls: 0.1 },
   // jazzy: a light kick under a ride cymbal in triplet swing, rim and ghost snares, chords on the tones
-  jazzy: { genre: 'boom bap', bpm: [84, 96], swing: 0.3, skel: [
+  jazzy: { genre: 'boom bap', bpm: [80, 96], swing: 0.3, skel: [
       ['x.........x.....', BACK],
-      ['x......x..x.....' + 'x.x.......x.....', BACK],
+      ['x......o..x.....' + 'x.x.......x.....', BACK],
       ['x..x......x..o..', '....x..o....x...']],
     base: B('......1......1..', '.......1..1....1', '.1.1.1.1.1.1.1.2', '4..3..3.4...3..2', '4.......2.......'),
     curves: { density: [[0, .46], [.88, .5], [1, .7]], offbeat: [[0, .12], [1, .2]], repeat: [[0, .72], [1, .64]] },
     hats: ['jazz ride', '8ths with a skip', 'straight 8ths'], rolls: 0.15 },
 
   // --- hip hop
-  'west coast': { genre: 'hip hop', bpm: [88, 100], swing: 0.22, skel: [
+  // west coast: the kick on 1 and 3 with offbeat pushes, the clap on 2 and 4, closed 8ths with open hats on the hits,
+  // nearly straight (the looseness is in the hand, not in the swing)
+  'west coast': { genre: 'hip hop', bpm: [90, 102], swing: 0.08, skel: [
       ['x..x....x.x.....', BACK],
       ['x.....x.x..x....', BACK],
       ['x..x..x...x.....' + 'x..x....x.x...x.', BACK]],
     base: B('......1......11.', '.......1.......2', '.1.1.1.1.1.1.1.2', '3..3....3.3..2..', '4.......2.......'),
     curves: { density: [[0, .5], [.88, .55], [1, .75]], offbeat: [[0, .06], [1, .1]], repeat: [[0, .75], [1, .65]] },
-    hats: ['straight 16ths', 'straight 8ths', '8ths with a skip'], rolls: 0.15 },
-  modern: { genre: 'hip hop', bpm: [96, 112], swing: 0.06, skel: [
+    hats: ['straight 8ths', 'offbeat open', 'straight 16ths', '8ths with a skip'], rolls: 0.15 },
+  modern: { genre: 'hip hop', bpm: [88, 104], swing: 0.06, skel: [
       ['x......x.x......', BACK],
       ['x..x......x.x...', BACK],
       ['x.....x...x.....' + 'x.x.......x..x..', BACK + '....x.......x..o']],
     base: B('...1..1......1..', '.......1..1....2', '................', '3.....3..2...3..', '5...............'),
     curves: { density: [[0, .5], [.87, .55], [.92, .8], [1, .8]], offbeat: [[0, .05], [1, .1]], repeat: [[0, .7], [1, .6]] },
     hats: ['straight 8ths', '8ths, roll into the snare', 'triplet flick', 'straight 16ths', '32nd bursts'], rolls: 0.3 },
+  // jersey: the kick in two quarters, two dotted 8ths and an 8th, straight, the snare on 2 and 4 with quick extra hits
   jersey: { genre: 'hip hop', bpm: [130, 140], swing: 0, skel: [
       ['x...x...x..x..x.', BACK],
-      ['x...x...x..x..x.' + 'x...x..xx..x..x.', BACK],
-      ['x...x...x..x..x.', '....x.......x.o.']],
-    base: B('......1.........', '.......1...1...1', '.1.1.1.1.1.1.1.1', '2..2....2..2..2.', '4.......2.......'),
+      ['x...x...x..x..x.' + 'x...x..xx..x..x.', BACK + '....x.......x.o.'],
+      ['x...x...x..x..x.', '....x.......x.o.'],
+      ['x...x...x..x..x.', '....x...o..ox...' + '....x...o.oox...']],
+    base: B('......1.........', '.......22..2...2', '.1.1.1.1.1.1.1.1', '2..2....2..2..2.', '4.......2.......'),
     curves: { density: [[0, .52], [1, .6]], offbeat: [[0, .03], [1, .06]], repeat: [[0, .8], [1, .75]] },
     hats: ['straight 8ths', 'offbeat open', 'triplet flick'], rolls: 0.25 },
   // g-funk: laid back, the kick on 1 and just before 3, the snare on 2 and 4, smooth 16ths, a whining lead on the tones
-  'g-funk': { genre: 'hip hop', bpm: [86, 96], swing: 0.25, skel: [
+  'g-funk': { genre: 'hip hop', bpm: [90, 98], swing: 0.12, skel: [
       ['x......x..x.....', BACK],
       ['x.x....x..x.....' + 'x......x..x..x..', BACK],
       ['x..x...x..x.....', BACK + '....x..o....x...']],
     base: B('...1......1...1.', '.......1.......2', '.1.1.1.1.1.1.1.2', '4..3..4.3..3..4.', '3.......2.......'),
     curves: { density: [[0, .5], [.88, .54], [1, .72]], offbeat: [[0, .06], [1, .1]], repeat: [[0, .78], [1, .7]] },
     hats: ['straight 16ths', '8ths with a skip', 'offbeat open'], rolls: 0.1 },
-  // crunk: straight and hard, a booming kick, claps on 2 and 4, 16th hats with triplet runs, synth stabs on the beat
+  // crunk: straight and hard, a booming kick, claps on 2 and 4, 8th hats with an open one at the bar end, chants
   crunk: { genre: 'hip hop', bpm: [96, 108], swing: 0, skel: [
       ['x..x....x..x....', BACK],
       ['x..x..x.x..x....' + 'x..x....x..x..x.', BACK],
-      ['x...x...x..x..x.', BACK + '....x.......x.x.']],
+      ['x.x.............' + 'x.x.....x.x.....', BACK + '....x.......x.o.']],
     base: B('......1.......1.', '..............12', '.1.1.1.1.1.1.1.1', '3...3...3...3...', '5.......3.......'),
     curves: { density: [[0, .52], [.85, .56], [1, .85]], offbeat: [[0, .03], [1, .06]], repeat: [[0, .82], [1, .72]] },
-    hats: ['straight 16ths', 'triplet run', 'straight 8ths', 'offbeat open'], rolls: 0.3 },
-  // bounce: New Orleans, the Triggerman break, a skipping kick, extra snares after the backbeat, busy hats
-  bounce: { genre: 'hip hop', bpm: [96, 106], swing: 0.08, skel: [
-      ['x..x..x...x.....', '....x..x....x...'],
+    hats: ['straight 8ths', 'offbeat open', 'straight 16ths'], rolls: 0.2 },
+  // bounce: New Orleans, the Triggerman break (an approximation), a skipping kick, extra snares after the backbeat,
+  // busy hats
+  bounce: { genre: 'hip hop', bpm: [94, 110], swing: 0.08, skel: [
+      ['x..x..x...x.....', '....x..o....x...'],
       ['x..x..x.x..x....', BACK],
       ['x.....x.x.....x.' + 'x..x..x...x..x..', BACK + '....x..o.o..x...']],
     base: B('.....1.......1..', '.......2...1...2', '.2.2.2.2.2.2.2.3', '3..3....3..3....', '4.......2.......'),
     curves: { density: [[0, .55], [.88, .6], [1, .82]], offbeat: [[0, .04], [1, .08]], repeat: [[0, .8], [1, .72]] },
     hats: ['straight 16ths', 'offbeat open', 'gaps and fills'], rolls: 0.25 },
-  // old school: an 80s drum machine, straight and steady, the 808 kick, claps on 2 and 4, plain 8th hats
+  // old school: an early 80s drum machine, straight and steady, the 808 kick, claps on 2 and 4, plain 8th hats
   'old school': { genre: 'hip hop', bpm: [96, 110], swing: 0.05, skel: [
       ['x......xx.......', BACK],
       ['x.....x.x.....x.', BACK],
-      ['x......x..x.....' + 'x.....x.x.......', BACK + '....x.......x.xx']],
+      ['x......x..x.....' + 'x.....x.x.......', BACK + '....x.......x.oo']],
     base: B('......1.......1.', '..............11', '.1.1.1.1.1.1.1.1', '3.......3.......', '4.......2.......'),
     curves: { density: [[0, .5], [.9, .54], [1, .7]], offbeat: [[0, .02], [1, .04]], repeat: [[0, .88], [1, .8]] },
-    hats: ['straight 8ths', 'straight 16ths', 'offbeat open'], rolls: 0.05 },
+    hats: ['straight 8ths', 'straight 16ths', 'gaps and fills', 'offbeat open'], rolls: 0.05 },
 
   // --- edm
-  house: { genre: 'edm', bpm: [120, 126], swing: 0.1, skel: [
+  house: { genre: 'edm', bpm: [120, 128], swing: 0.16, skel: [
       [FOUR, BACK],
-      [FOUR, BACK + '....x.......x.o.']],
+      [FOUR, BACK + '....x.......x..o']],
     base: B('..............1.', '.......1.......2', '.2.2.2.2.2.2.2.3', '..3..4.3..3..4.2', '4.............3.'),
     curves: { density: [[0, .5], [.5, .55], [1, .65]], offbeat: [[0, .04], [1, .08]], repeat: [[0, .8], [1, .7]] },
-    hats: ['offbeat open', 'straight 16ths'], rolls: 0.1 },
-  'tech house': { genre: 'edm', bpm: [124, 128], swing: 0.18, skel: [
+    hats: ['offbeat open', 'quarters', 'straight 16ths'], rolls: 0.1 },
+  'tech house': { genre: 'edm', bpm: [124, 128], swing: 0.3, skel: [
       [FOUR, BACK],
-      [FOUR, '....x..o..o.x...'],
-      [FOUR, '....x.....o.x..o']],
+      [FOUR, '....x..o....x...'],
+      [FOUR, '....x..o....x..o']],
     base: B('...............1', '.1.....1.1...1..', '.3.2.3.3.3.2.3.4', '.3..3..3.3..3...', '3.......3.......'),
     curves: { density: [[0, .52], [1, .62]], offbeat: [[0, .05], [1, .1]], repeat: [[0, .82], [1, .75]] },
-    hats: ['offbeat open'], rolls: 0.1 },
-  'big room': { genre: 'edm', bpm: [126, 130], swing: 0, skel: [
+    hats: ['offbeat open', 'straight 16ths'], rolls: 0.1 },
+  'big room': { genre: 'edm', bpm: [126, 132], swing: 0, skel: [
       [FOUR, BACK],
-      [FOUR + 'x...x...x...x.x.', BACK],
-      [FOUR, BACK + '....x.......xoxo']],
+      [FOUR + 'x...x...x...x.o.', BACK],
+      [FOUR, BACK + '....x.......xooo']],
     base: B('................', '..............12', '.1.1.1.1.1.1.1.1', '3..3..3.3..3..3.', '5.......3.......'),
     curves: { density: [[0, .5], [.75, .55], [1, .9]], offbeat: [[0, .02], [1, .04]], repeat: [[0, .85], [1, .7]] },
     hats: ['offbeat open', 'straight 16ths', 'straight 8ths'], rolls: 0.1 },
@@ -524,58 +541,63 @@ const STYLES = {
       ['x..x............' + 'x.....x......o..', THREE]],
     base: B('......1...1..1..', '............1..1', '................', '3.....3....3....', '6.......3.......'),
     curves: { density: [[0, .45], [.5, .6], [.75, .45], [1, .75]], offbeat: [[0, .12], [1, .2]], repeat: [[0, .55], [1, .5]] },
-    hats: ['straight 8ths', 'triplet flick', '16ths, roll into the snare', '8ths with a skip'], rolls: 0.25 },
-  'drum & bass': { genre: 'edm', bpm: [170, 176], swing: 0, skel: [
+    hats: ['dubstep 16ths', 'straight 8ths', 'triplet flick', '16ths, roll into the snare'], rolls: 0.25 },
+  'drum & bass': { genre: 'edm', bpm: [170, 178], swing: 0, skel: [
       ['x.........x.....', BACK],
       ['x.........x.....' + 'x......x..x.....', BACK],
-      ['x.....x...x.....', '....x..o.o..x...']],
+      ['x.x.......x.....', '....x..o.o..x...']],
     base: B('.......1.....1..', '.......1.1....12', '.1.2.1.2.1.2.1.2', '3.....3...3...2.', '5.......2.......'),
     curves: { density: [[0, .5], [.9, .55], [1, .8]], offbeat: [[0, .05], [1, .1]], repeat: [[0, .7], [1, .6]] },
     hats: ['straight 16ths', 'straight 8ths', '8ths with a skip'], rolls: 0.15 },
 
   // --- reggaeton: the kick on every beat, the snare on the dembow (steps 3, 6, 11, 14)
-  dembow: { genre: 'reggaeton', bpm: [88, 98], swing: 0, skel: [
+  dembow: { genre: 'reggaeton', bpm: [85, 100], swing: 0, skel: [
       [FOUR, DEMBOW],
-      [FOUR, '...o..x....o..x.'],
-      [FOUR, DEMBOW + '...x..x....x.xx.']],
-    base: B('..............1.', '.......1.......1', '.1.1.1.1.1.1.1.1', '3..3..3.3..3..3.', '4.......2.......'),
+      [FOUR, '...x..x..o.x..x.'],
+      [FOUR, DEMBOW + '...x..x....x.oxo']],
+    base: B('..............1.', '.........1.....2', '.1.1.1.1.1.1.1.1', '3..3..3.3..3..3.', '4.......2.......'),
     curves: { density: [[0, .5], [.9, .55], [1, .7]], offbeat: [[0, .02], [1, .05]], repeat: [[0, .85], [1, .75]] },
-    hats: ['straight 8ths', 'straight 16ths', 'offbeat open'], rolls: 0.1 },
-  perreo: { genre: 'reggaeton', bpm: [96, 106], swing: 0, skel: [
+    hats: ['dembow shaker', 'quarters', 'straight 8ths', 'straight 16ths'], rolls: 0.15 },
+  // perreo: the dembow pushed harder, a tresillo kick now and then, busier 16ths and rolls
+  perreo: { genre: 'reggaeton', bpm: [90, 104], swing: 0, skel: [
       [FOUR, DEMBOW],
-      ['x..x..x.x..x..x.', '...o..x....o..x.'],
+      ['x..x..x.x..x..x.', DEMBOW],
       [FOUR, DEMBOW + '...x..xo...x..x.']],
     base: B('.......1.......1', '.......3.......3', '.1.1.1.1.1.1.1.1', '3..3..3....3..3.', '5...............'),
     curves: { density: [[0, .52], [1, .62]], offbeat: [[0, .02], [1, .05]], repeat: [[0, .85], [1, .8]] },
-    hats: ['straight 16ths', 'straight 8ths'], rolls: 0.15 },
-  moombahton: { genre: 'reggaeton', bpm: [108, 112], swing: 0, skel: [
+    hats: ['straight 16ths', 'dembow shaker', 'straight 8ths'], rolls: 0.2 },
+  moombahton: { genre: 'reggaeton', bpm: [100, 110], swing: 0, skel: [
       [FOUR, DEMBOW],
-      [FOUR, '...o..x....o..x.' + '...o..x....o.xx.']],
+      [FOUR, DEMBOW + '...x..x....x.oxo']],
     base: B('..............1.', '..........1....2', '.1.2.1.2.1.2.1.2', '..3..3....3..3.2', '4.......3.......'),
     curves: { density: [[0, .5], [.75, .55], [1, .8]], offbeat: [[0, .03], [1, .06]], repeat: [[0, .82], [1, .7]] },
-    hats: ['offbeat open', 'straight 16ths'], rolls: 0.1 },
-  // dembow dominicano: fast and sharp, the kick on every beat, the dembow snare with extra hits, rattling 16ths
-  'dembow dominicano': { genre: 'reggaeton', bpm: [118, 130], swing: 0, skel: [
+    hats: ['offbeat open', 'dembow shaker', 'straight 16ths'], rolls: 0.1 },
+  // dembow dominicano: fast and sharp, the kick on every beat, the dembow snare with extra ghost hits, rattling 16ths
+  'dembow dominicano': { genre: 'reggaeton', bpm: [115, 130], swing: 0, skel: [
       [FOUR, DEMBOW],
       ['x..x..x.x..x..x.', DEMBOW],
-      [FOUR, '...x..x.x..x..x.' + '...x..x....x.xxx']],
+      [FOUR, '...x..x.o..x..x.' + '...x..x....x.oxo']],
     base: B('..............1.', '.....1.1.....1.2', '.2.2.2.2.2.2.2.3', '3..3..3.3..3..3.', '4.......2.......'),
     curves: { density: [[0, .55], [.85, .6], [1, .78]], offbeat: [[0, .02], [1, .05]], repeat: [[0, .85], [1, .75]] },
-    hats: ['straight 16ths', '32nd bursts', 'gaps and fills'], rolls: 0.3 },
-  // lento: slow and sensual, a thinned out kick, the dembow snare, few hats
-  lento: { genre: 'reggaeton', bpm: [80, 90], swing: 0.08, skel: [
-      [FOUR, '...o..x....o..x.'],
+    hats: ['dembow shaker', 'straight 16ths', '32nd bursts', 'gaps and fills'], rolls: 0.3 },
+  // lento: slow and sensual, the dembow on a kick on every beat or a thinned out kick, few hats
+  lento: { genre: 'reggaeton', bpm: [80, 92], swing: 0.08, skel: [
+      [FOUR, DEMBOW],
       ['x.......x.......', DEMBOW],
       ['x.......x..x....' + FOUR, DEMBOW]],
     base: B('...........1....', '.......1.......1', '.1...1...1...1..', '3..3..3...3..3..', '5.......3.......'),
     curves: { density: [[0, .42], [.9, .48], [1, .6]], offbeat: [[0, .04], [1, .08]], repeat: [[0, .85], [1, .8]] },
-    hats: ['straight 8ths', 'offbeat open'], rolls: 0.05 },
-  // dancehall: Jamaica, the kick on a 3+3+2, or one drop (kick and snare together on 3), or steppers (a kick on every
-  // beat); the skank of the tones on the offbeats
-  dancehall: { genre: 'reggaeton', bpm: [92, 104], swing: 0.12, skel: [
-      ['x..x..x.x.......', BACK],
-      ['........x.......', THREE],
-      [FOUR, '....x..x....x...']],
+    hats: ['straight 8ths', 'quarters', 'offbeat open'], rolls: 0.05 },
+  // dancehall: Jamaica. The ragga 3+3+2 (kick 0, 3, 8, 11, the snare on 6 and 14), the dembow snare over a kick on
+  // every beat, steppers (a kick on every beat, the snare on 3) or the old one drop (kick and snare together on 3).
+  // The variants are picked evenly, so ragga and the dembow are listed twice: steppers and one drop come up less often
+  dancehall: { genre: 'reggaeton', bpm: [88, 104], swing: 0.06, skel: [
+      ['x..x....x..x....', '......x.......x.'],
+      [FOUR, DEMBOW],
+      ['x..x....x..x....', '......x.......x.'],
+      [FOUR, DEMBOW],
+      [FOUR, THREE],
+      ['........x.......', THREE]],
     base: B('...1......1.....', '..........1....1', '.1.1.1.1.1.1.1.1', '..3...3...3...3.', '4.......2.......'),
     curves: { density: [[0, .5], [.88, .54], [1, .7]], offbeat: [[0, .08], [1, .14]], repeat: [[0, .82], [1, .74]] },
     hats: ['straight 8ths', 'offbeat open', '8ths with a skip'], rolls: 0.1 },
@@ -640,6 +662,16 @@ const HATS = {
   // jazz: the ride's "ding, ding-a ding" in real triplet swing, beats 2 and 4 louder; the "a" is an 8th triplet late
   'jazz ride': { line: 'a.......a.......', grid: [tr(4, 4, 'x.o'), tr(12, 4, 'x.o')],
     rolls: [ro(6, 2, 3, .2, [.45, .8]), into('bar', 4, 3, [0, .35], [.5, .9])] },
+  // quarters: a closed hat on every beat (reggaeton and house both keep one on the quarters)
+  'quarters': { line: 'x...x...x...x...', rolls: [] },
+  // reggaeton shaker: 16ths in pairs, two soft and two loud, and a 1/64 roll on the last 16th of every second bar
+  'dembow shaker': { line: 'ooxxooxxooxxooxx', cyc: 32, rolls: [ro(31, 1, 4, .4, [.4, 1])] },
+  // dubstep: 16ths that stop on beat 3 where the snare hits, with 16th triplet turns and a 32nd triplet run into the bar end
+  'dubstep 16ths': { line: 'xoxoxoxo..xoxoxo', rolls: [ro(6, 2, 3, .25, [.5, .9]), ro(14, 2, 3, .3, [.5, .95]),
+      into('bar', 2, 6, [0, .3], [.4, .95])] },
+  // rage: a sparse beat on the quarters, a sextuplet roll that swells into the end of every second bar
+  'sparse, phrase rolls': { line: 'x...x...x...x...' + 'x...x...x.x.....', cyc: 32, rolls: [
+      into('bar', 4, 6, [0, .55], [.3, 1]), into('bar', 2, 3, [.3, 0], [.5, .9])] },
   'double time': { line: S16, cyc: 32, rolls: [ro(16, 4, 8, .5, [.6, 1]), ro(28, 4, 16, .3, [.3, 1], [0, 7]), ro(8, 2, 4, .3)] },
 };
 const SOURCE = 'the source itself';

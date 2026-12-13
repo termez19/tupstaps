@@ -12,8 +12,8 @@ The file `grid.rhythm.json` (input): `{ from: { source: 'kitchen', sr: 48000, se
 - `files.input`: `grid.evalcurve.json`: `{ xs, rhythm, curves }`. `xs`: 257 points `i / 256` (i = 0..256) and four outside the range:
   -0.5, -1e-9, 1 + 1e-9, 1.5 (261 in total). `curves`: `[ { name, style, withRhythm, curve, pts, offset, length } ]`:
   `pts` is `[ { x, y } ]` (this is how `styleCurves` stores them, `dsp.js:576`), `style` and `curve` (`density`, `offbeat`, `repeat`) = where the points came from
-  (`null` for the edge-case curves). Curves: 31 styles with 3 each, SOURCE without rhythm and with rhythm with 3 each, six edge cases (one point, two points,
-  a repeated x in the middle and at the start, steep ones, not starting from 0): 105 in total.
+  (`null` for the edge-case curves). Curves: 32 styles with 3 each, SOURCE without rhythm and with rhythm with 3 each, six edge cases (one point, two points,
+  a repeated x in the middle and at the start, steep ones, not starting from 0): 108 in total.
 - `files.result`: `grid.evalcurve.y.f64`: the values `evalCurve(pts, xs[j])` one after another; curve `c` occupies `[c.offset, c.offset + c.length)`,
   `length` is 261 for all.
 
@@ -38,8 +38,8 @@ The file `grid.rhythm.json` (input): `{ from: { source: 'kitchen', sr: 48000, se
 - `grid-prob`: `prob(w, d)`, w = i / 20 (i 0..20), d = j / 20 (j 0..40), order w, d. `grid.prob.f64`, 861 numbers (includes d > 1: the clip and the contribution of `max(0, d - 0.75)`).
 
 ## grid-styleinfo (`styleInfo`, `styleTables`, `styleCurves`, `dsp.js:571-578`)
-- `files.input`: `grid.rhythm.json`. `files.result`: `grid.styleinfo.json`: an array of 66 entries
-  `{ name, withRhythm, styleInfo, styleTables, styleCurves }`: names = 31 styles, SOURCE, `'no such style'` (gives `STYLES.loose`), each without rhythm
+- `files.input`: `grid.rhythm.json`. `files.result`: `grid.styleinfo.json`: an array of 68 entries
+  `{ name, withRhythm, styleInfo, styleTables, styleCurves }`: names = 32 styles, SOURCE, `'no such style'` (gives `STYLES.loose`), each without rhythm
   and with rhythm (`withRhythm`). Only SOURCE reacts to the rhythm (genre `free`, `bpm: [rhythm.bpm, rhythm.bpm]`, base from the rhythm);
   SOURCE without rhythm returns `STYLES.loose`. `styleTables`: 5 arrays of 16 (LANES order). `styleCurves`: `{ density, offbeat, repeat }`, points `{ x, y }`.
   `styleInfo.curves` stay as `[x, y]` pairs as in `dsp.js`.

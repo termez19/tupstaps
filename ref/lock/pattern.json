@@ -2,13 +2,13 @@
  "kind": "pattern",
  "v8": "14.6.202.34-node.58",
  "files": {
-  "pattern.b01.json": "0e7d5842b5b37109c80c9ea0876ea8278997b92e19a5ebde964464de4f4895d5",
-  "pattern.b02.json": "7e436535c58578d4f1aaf0836beb957e4220931a4021194e7b2e6803755ffb70",
-  "pattern.b03.json": "7b4ed0beed4f805478b863eb3ddc72753b07484f75f3fa370201100c38a2c012",
-  "pattern.b04.json": "e34aab1ef77c36bad0df14bad3a0a53f50b1ff96b7a31cc147de507214279d34",
-  "pattern.b05.json": "6e62a81405fdf3b432b85f5cb274efa8ec278dbf40ed3bdcd4e37eef23e1bc25",
-  "pattern.b06.json": "975341b09acd4bfdfffb7390f5d7dfd571b49472e6f69d74428e9dbd87beb24c",
-  "pattern.b07.json": "47d6519cdce1c46a1cfcfd83b231670a8028394f0e861ffbc58847c360f3b118",
+  "pattern.b01.json": "0d9639fd5cdf6e9d408fc83567edd2510c55bd1084d6bb5933ff6f9e238e8047",
+  "pattern.b02.json": "7fcffa59687ce468c2fd7a93290819ffe37aad8091a5b86d94fd3d15bc235677",
+  "pattern.b03.json": "eb465b38ac6bd34cd5d0593139f34ca048a5484d1656ecada5fe635d79ebc27d",
+  "pattern.b04.json": "5543b3f71906aa1fa217008289134eb0f0cbe5a64c8b881ad31b4390aa6f6f88",
+  "pattern.b05.json": "0d1ae3e4271180d4adf80f5e12d3a625e41edd1704c5ec5270b42fcafb1a992b",
+  "pattern.b06.json": "179246a2cf2e706d1d77a6ae0d1358fa9089c6596706200baa2cbc52961b93a8",
+  "pattern.b07.json": "93629c7d9b7485c6443389ba4e3b91a6a16ed8f9761b80d5d62af29ce7275406",
   "pattern.rhythm.json": "5b532a98a3da1ba6f4abf205badd3160a1a61fade41405587549ca6a265faaf2",
   "pattern.slices.json": "1133b675925adb1201296803bf3c43ba1949e677b27e4e043e6afd92d61ed488"
  }

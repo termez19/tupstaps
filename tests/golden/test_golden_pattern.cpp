@@ -33,7 +33,7 @@ using tt::test::grid::Diffs;
 namespace
 {
 
-constexpr std::size_t kPatternCases = 4477;   // ref/docs/pattern.md
+constexpr std::size_t kPatternCases = 4843;   // ref/docs/pattern.md
 constexpr std::size_t kThumpCases = 200;
 constexpr int kDetailedFails = 25;            // cases printed in full; the rest are counted and named
 

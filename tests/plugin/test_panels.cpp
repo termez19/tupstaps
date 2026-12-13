@@ -132,8 +132,8 @@ TEST_CASE_METHOD (PluginTestFixture, "groove panel: a style in the list changes 
     REQUIRE (r.snap().S.style == "trap");   // the first style of the genre
     REQUIRE (p.genre().isOn ("trap"));
     REQUIRE (p.style().current() == "trap");
-    REQUIRE (p.style().count() == 7);       // trap, trap bounce, drill, phonk, rage, plugg, detroit
-    REQUIRE (p.styleList().count() == 7);
+    REQUIRE (p.style().count() == 8);       // trap, trap bounce, drill, phonk, memphis, rage, plugg, detroit
+    REQUIRE (p.styleList().count() == 8);
 
     const auto before = r.snap().S.curves.density;
     REQUIRE (p.styleList().take ("drill"));
@@ -314,7 +314,7 @@ TEST_CASE_METHOD (PluginTestFixture, "groove panel: the list has the tempo of ev
         INFO ("style " << st.name);
         REQUIRE (p.styleList().bpmText (name) == expectedBpm (st));
     }
-    REQUIRE (n == 7);
+    REQUIRE (n == 8);
     REQUIRE (p.styleList().bpmText ("trap") == "130-150");   // the page's range for trap
     // every genre fits in the panel under the row
     for (const auto& g : tt::genres())

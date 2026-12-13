@@ -1,7 +1,7 @@
 # kind pattern
 
 Stage `ref/stages/pattern.mjs`. `buildPattern(S, R, pools, tb)` (`dsp.js:714`) on recorded inputs, plus `thump` (`dsp.js:828`) for 200 cases.
-4477 cases, id `pattern-<group>-...`. Each case is one element of an array in a batch file; the manifest stores the batch name and the index.
+4843 cases, id `pattern-<group>-...`. Each case is one element of an array in a batch file; the manifest stores the batch name and the index.
 
 ## Case files (`files`)
 - `batch`: `pattern.bNN.json` (NN = 01..04, each up to 5 MB): `{ version: 1, cases: [ record, ... ] }`. The case record is at `cases[params.index]`,
@@ -34,11 +34,11 @@ Stage `ref/stages/pattern.mjs`. `buildPattern(S, R, pools, tb)` (`dsp.js:714`) o
 Discrete values exact: `steps`, `on`, `rep`, `s`, `forced`, slice id, `rev`, `rat`, `semis`, `roll`, `of`, `sub`. `t`, `gain`, `rate`, `sd`, `dur`, `thump` rel 1e-12 (in JS these are the same doubles).
 
 ## Case groups (`params.group`)
-- `matrix` (4122): a deterministic selection. 31 styles and SOURCE; for each style all its hat figures, `free` and three foreign ones (229 style-figure pairs), 18 cases per pair out of 72 combinations
+- `matrix` (4464): a deterministic selection. 32 styles and SOURCE; for each style all its hat figures, `free` and three foreign ones (248 style-figure pairs), 18 cases per pair out of 72 combinations
   skel (0, 0.34, 0.67, 0.99) x seed (2, 7) x rolls (0, 0.5, 1) x bars (1, 2, 4), with step 5 around the cycle, shifted per pair. Additionally in a cycle: tight 1, 1, 0.5, 0; `swingGrid` 8 for every fourth; swing 0.5
   for every fifth (otherwise the style swing); `bpm` the middle, the lower or the upper bound of the style range (SOURCE: the bpm of the rhythm); kit B for every seventh. 200 of them with `thump`.
   The tempo, swing and style curves are set in `S`, the test does not need to derive them.
-- `fig` (144): each of the 24 figures (`free` and 23 real ones, including all 6 drill) with rolls 1 and bars 4: styles trap, drill, boom bap, seeds 2 and 7; skel 0 or 0.67. These have rolls into snare and bar, tr segments.
+- `fig` (168): each of the 28 figures (`free` and 27 real ones, including all 6 drill) with rolls 1 and bars 4: styles trap, drill, boom bap, seeds 2 and 7; skel 0 or 0.67. These have rolls into snare and bar, tr segments.
 - `forced` (32): `forced` on all lanes: five styles, seeds 2 and 7, fractions of on and off (0.15/0.15, 0.4/0.05, 0.05/0.4); plus SOURCE.
 - `forced-roll` (36): forced on the percs lane (dense, 30% on, 20% off) on figures with rolls, pauses (`n = 0`) and tr segments, rolls 1, bars 4, four seeds (a step inside a roll).
 - `forced-pause` (32): forced on and off on steps inside pauses (`stutter 1/64`: steps 12, 13, 28; `gaps and fills`: 4, 5, 20, 21), seeds 1..8.

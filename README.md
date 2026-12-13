@@ -36,7 +36,7 @@ what you hear; the grid under it shows every hit on its step.
     <td><b>Draw the groove.</b> Three curves run over the loop: <i>density</i> (how many hits), <i>offbeat</i> (how far
     off the grid) and <i>repeat</i> (how much each bar echoes the last). Drag on the stage to draw one, snap the dots to
     bars, beats or 16ths. Click a step in the grid to force it on or off.</td>
-    <td><b>Styles by genre.</b> 31 styles in trap (phonk, rage, plugg, drill, detroit...), boom bap (golden era,
+    <td><b>Styles by genre.</b> 32 styles in trap (phonk, memphis, rage, plugg, drill, detroit...), boom bap (golden era,
     lo-fi, jazzy...), hip hop (g-funk, crunk, bounce, old school...), edm and reggaeton (dembow dominicano, lento,
     dancehall...), each with its kick and snare skeleton, hat figures and rolls into the snare. Or <i>the source
     itself</i>: the rhythm of your own recording.</td>
