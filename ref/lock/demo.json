@@ -1,0 +1,9 @@
+{
+ "kind": "demo",
+ "v8": "14.6.202.34-node.58",
+ "files": {
+  "src.junk-drawer.48000.truth.json": "93d5b0b6cbf079ebed0699a4e9b94a3939c88992d28000928c6e9b48136ec2bc",
+  "src.kitchen.44100.truth.json": "52a36086cede0902ed3d5c8e0b040a3984f9fb98a66bedcd80cb65833f9c27c6",
+  "src.kitchen.48000.truth.json": "e7f52ee202b0d414e7c3a930bc74dab6f4efc7b1bfb64c09edd9e74f92a91ae2"
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "kind": "pattern",
+ "v8": "14.6.202.34-node.58",
+ "files": {
+  "pattern.b01.json": "c7e52c270dbf58a3c8680d79a928bd1d0861e8f958967a8d3c207f67e691dafa",
+  "pattern.b02.json": "99c7e344765d3e02a479a13959802fc373a899ddc1917e405be1bee0a65cfd86",
+  "pattern.b03.json": "9ded60bc1ac04174cd0f8909e8bf5b70aaaa138fdd4cb80246adc11d4ed171a1",
+  "pattern.b04.json": "e90d608d58a07a28c08f185ac2fa6c016a53f9fa20b7fff7b646aa53f398d85b",
+  "pattern.rhythm.json": "5b532a98a3da1ba6f4abf205badd3160a1a61fade41405587549ca6a265faaf2",
+  "pattern.slices.json": "1133b675925adb1201296803bf3c43ba1949e677b27e4e043e6afd92d61ed488"
+ }
+}

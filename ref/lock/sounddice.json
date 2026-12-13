@@ -1,0 +1,18 @@
+{
+ "kind": "sounddice",
+ "v8": "14.6.202.34-node.58",
+ "files": {
+  "snd.0.5.free.input.json": "8098398d90adc99f0129cabd7304c3eb837a1727861512e2dda29922cbb96c1d",
+  "snd.0.5.free.json": "af73a8929f03b96969f28f29c3ea3dcf3a36d7c88200c22e4a3d6fde0e7764d5",
+  "snd.0.5.lock1.input.json": "eef9461189a3d92c5b278fb72ef3b3a77859b2c9deede087273e29c6938e8a86",
+  "snd.0.5.lock1.json": "2a075ec614120bf4e5ef50e988af2288704f6cbb46fed38f52efc69a42008fd4",
+  "snd.0.6.free.input.json": "9b7017bc68bfc70b4a0fd373b4e8be0b1f793ef788a533fa459d8d5cd4ab8ead",
+  "snd.0.6.free.json": "88a8d3d9af11d193dbe3091b725b81c2b71bf38984d54eb6c9716dde350f4a95",
+  "snd.0.6.lock1.input.json": "8423835b584628124983479dded4661a613b950f5d1d73a21b5561a13c65cdcc",
+  "snd.0.6.lock1.json": "cfabefe0a1a14ec72591e8202cbc084d45c6f12def8cd75c34fe46b6771d7a66",
+  "snd.0.8.free.input.json": "cbad0a6daf8f8ff3592336a5b937be371a6d7c271f3617de6a6a95a8ed21614d",
+  "snd.0.8.free.json": "d21dc82caf976d7e9807309af3644fb48c639f1150a55f638d7f056f450361d9",
+  "snd.0.8.lock1.input.json": "860d6d0395e60cbd3150070768f3a552ea75513fdef6fc13f8890e5f70a78e20",
+  "snd.0.8.lock1.json": "5c72bd4909966bb5f134b8491e42e51da149efddefcecf8474b6c7b29d0b2d8b"
+ }
+}

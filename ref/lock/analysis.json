@@ -1,0 +1,27 @@
+{
+ "kind": "analysis",
+ "v8": "14.6.202.34-node.58",
+ "files": {
+  "analysis.bands.impulses.48000.json": "90cc54b5929243b4776f7b9ef24a92ebdba9b6ba51565b6ecf6baf3835ec0230",
+  "analysis.bands.junk-drawer.48000.json": "c0b1c30ccd636a1acd43a0a0e70a54f09a37837144704d69b12521c97d1a25f2",
+  "analysis.bands.kitchen.44100.json": "5638099ec28ce132731f1ae7c5160c619b9655e6a3e8c038018b04e08c2ce79a",
+  "analysis.bands.kitchen.48000.json": "15e924171272ef524bd1b8e97116fe8ddbfedff4c735dd3afb53cb03388b54c3",
+  "analysis.bands.tempo100.48000.json": "eb66dfa48a3536932da6feff51a1a115a642c74036164a3e9236d91e125d0c6e",
+  "analysis.impulses-48000-s0.3.json": "aa827d3fa2fbbee3c3e2a55272d7a90b70d17565edd3c88d5c579b12e8a2bbe7",
+  "analysis.impulses-48000-s0.55.json": "aa827d3fa2fbbee3c3e2a55272d7a90b70d17565edd3c88d5c579b12e8a2bbe7",
+  "analysis.impulses-48000-s0.8.json": "aa827d3fa2fbbee3c3e2a55272d7a90b70d17565edd3c88d5c579b12e8a2bbe7",
+  "analysis.junk-drawer-48000-s0.3.json": "c8df2d7e74ebb80b75bfdb9a03d5b9de138d2670c877bae774e6c6a767124b49",
+  "analysis.junk-drawer-48000-s0.55.json": "3dffef4ce8699bb9534df53a8f46385c9fd9c231ea71d9e7f823da4da1d9a818",
+  "analysis.junk-drawer-48000-s0.8.json": "5e1aa007bbe775540040dda0cc0563574ec9af7873582861f4332a58de985ba1",
+  "analysis.kitchen-44100-s0.3.json": "fa0a5bf4e60c2d70a57622bd36dd5220a82c876644d5c49708acce837c78d780",
+  "analysis.kitchen-44100-s0.55.json": "adde2988a0df30d6a1cd2cc354ca8f7d92ab74ec94aeb9dd6f945a6b9cf47717",
+  "analysis.kitchen-44100-s0.8.json": "adde2988a0df30d6a1cd2cc354ca8f7d92ab74ec94aeb9dd6f945a6b9cf47717",
+  "analysis.kitchen-48000-s0.3.json": "5e6640f2f2bd815d42cf6ff6e5f05e4e86a77ee5d63954378b39a834f40861bf",
+  "analysis.kitchen-48000-s0.55.json": "5e6640f2f2bd815d42cf6ff6e5f05e4e86a77ee5d63954378b39a834f40861bf",
+  "analysis.kitchen-48000-s0.8.json": "5e6640f2f2bd815d42cf6ff6e5f05e4e86a77ee5d63954378b39a834f40861bf",
+  "analysis.percentile.json": "377e5b4ae929cac469a62489cc9e892d37254dc4ab743418e3a23b9b406a66ec",
+  "analysis.tempo100-48000-s0.3.json": "7f452eb2a8d289fcbc26f304391e2c00300035e0d5306028e628ff729295db61",
+  "analysis.tempo100-48000-s0.55.json": "7f452eb2a8d289fcbc26f304391e2c00300035e0d5306028e628ff729295db61",
+  "analysis.tempo100-48000-s0.8.json": "7f452eb2a8d289fcbc26f304391e2c00300035e0d5306028e628ff729295db61"
+ }
+}
